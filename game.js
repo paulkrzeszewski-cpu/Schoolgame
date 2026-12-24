@@ -81,6 +81,9 @@
     if (!u.stats.topic) u.stats.topic = {};
     if (typeof u.dayCount !== "number") u.dayCount = 0;
     if (typeof u.dayDate !== "string") u.dayDate = "";
+    if (typeof u.streak !== "number") u.streak = 0;
+    if (typeof u.streakBonusPaid !== "number") u.streakBonusPaid = 0;
+    if (typeof u.lastPlay !== "string") u.lastPlay = "";
     return u;
   }
 
@@ -128,9 +131,27 @@
   function updateStreak() {
     var today = todayStr();
     if (currentUser.lastPlay === today) return;
-    currentUser.streak = currentUser.lastPlay === yesterdayStr() ? (currentUser.streak || 0) + 1 : 1;
+    if (currentUser.lastPlay === yesterdayStr()) {
+      currentUser.streak = (currentUser.streak || 0) + 1;
+    } else {
+      currentUser.streak = 1;
+      currentUser.streakBonusPaid = 0; // a broken streak starts its rewards again
+    }
     currentUser.lastPlay = today;
     persistUser();
+  }
+
+  // Streak reward: every STREAK_BONUS_DAYS days in a row earns 1 extra copy on the next monster.
+  function streakBonusDays() {
+    var n = (typeof STREAK_BONUS_DAYS === "number") ? STREAK_BONUS_DAYS : 5;
+    return n > 0 ? Math.floor(n) : 0;
+  }
+
+  function pendingStreakBonus() {
+    var days = streakBonusDays();
+    if (!days) return 0;
+    var earned = Math.floor((currentUser.streak || 0) / days);
+    return Math.max(0, earned - (currentUser.streakBonusPaid || 0));
   }
 
   function hashStr(text) {
@@ -199,7 +220,7 @@
         err.textContent = "That name is already taken. Try another name, or log in.";
         return;
       }
-      users[key] = { name: name, password: pass, teacher: null, progress: 0, collected: [], redeemed: [], dupStreak: 0, shimmer: [], topicOff: [], review: [], dayCount: 0, dayDate: "", stats: { asked: 0, firstTry: 0, band: {}, topic: {} } };
+      users[key] = { name: name, password: pass, teacher: null, progress: 0, collected: [], redeemed: [], dupStreak: 0, streak: 0, streakBonusPaid: 0, lastPlay: "", shimmer: [], topicOff: [], review: [], dayCount: 0, dayDate: "", stats: { asked: 0, firstTry: 0, band: {}, topic: {} } };
       saveUsers(users);
       currentUser = users[key];
       saveCurrent(key);
@@ -692,6 +713,7 @@
     }
 
     $("finish-banner").classList.toggle("hidden", uniqueOwned < MONSTERS.length);
+    showStreakChip(); // the gift marker changes after a reward
 
     var limit = dailyLimit();
     var leftToday = dailyLeft();
@@ -726,8 +748,17 @@
   function showStreakChip() {
     var el = $("chip-streak");
     var n = currentUser.streak || 0;
-    el.textContent = "\uD83D\uDD25 " + n + (n === 1 ? " day" : " days");
-    el.title = "Days in a row you played";
+    var days = streakBonusDays();
+    var pending = pendingStreakBonus() > 0;
+    el.textContent = "\uD83D\uDD25 " + n + (n === 1 ? " day" : " days") + (pending ? " \uD83C\uDF81" : "");
+    if (pending) {
+      el.title = "Streak reward ready! Your next monster gives 1 extra copy.";
+    } else if (days) {
+      var toGo = days - (n % days);
+      el.title = "Days in a row you played. " + days + " days in a row gives 1 extra copy on your next monster. " + toGo + " more " + (toGo === 1 ? "day" : "days") + " to go.";
+    } else {
+      el.title = "Days in a row you played";
+    }
     el.classList.toggle("hidden", n < 1);
   }
 
@@ -1068,6 +1099,13 @@
       recordMonster(award);
       currentUser.motdDate = todayStr();
     }
+    // Streak reward: 1 extra copy when the streak reached a new multiple of the bonus days.
+    var streakBonus = false;
+    if (pendingStreakBonus() > 0) {
+      currentUser.streakBonusPaid = (currentUser.streakBonusPaid || 0) + 1;
+      recordMonster(award);
+      streakBonus = true;
+    }
     currentUser.dupStreak = isNew ? 0 : (currentUser.dupStreak || 0) + 1;
     currentUser.progress = Math.max(currentUser.progress || 0, activeIndex + 1);
     addDailyCount();
@@ -1093,6 +1131,7 @@
         if (copies >= 3) extra += " Shiny! (★★★)";
       }
       if (motdBonus) extra += " Monster of the day bonus: +1 extra copy!";
+      if (streakBonus) extra += " " + currentUser.streak + "-day streak bonus: +1 extra copy!";
       $("monster-name").textContent = "You collected " + shownMonster.name + "!" + extra;
       var r = $("monster-rarity");
       r.className = "rarity " + shownMonster.rarity;

@@ -122,6 +122,10 @@ const RARITY_WEIGHTS = { common: 60, rare: 25, ultra: 12, legendary: 3 };
 // A failed question does not count. Practice does not count. Trades do not count.
 const DAILY_LIMIT = 5;
 
+// Streak reward: every N days in a row, the next monster you collect gives 1 extra copy.
+// 5 days: playing each school day earns a bonus copy each week.
+const STREAK_BONUS_DAYS = 5;
+
 // Questions grouped by difficulty: easy, medium and hard.
 // The game starts with easy questions. As you move down the map the questions get harder:
 // circles 1-43 = easy, circles 44-85 = medium, circles 86-121 = hard.
