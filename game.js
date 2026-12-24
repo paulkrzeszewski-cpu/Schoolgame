@@ -8,7 +8,7 @@
   var USERS_KEY = "schoolgame-users";
   var CURRENT_KEY = "schoolgame-current";
   var SVG_NS = "http://www.w3.org/2000/svg";
-  var MAX_WRONG = 3;
+  var MAX_WRONG = 2; // wrong tries on one question before the egg stays closed
   // 100 circles for the 100 monsters, plus 21 bonus circles where copies can happen.
   // With the fairness rules below, all 100 monsters are always collected by circle 121.
   var ROAD_CIRCLES = 121;
@@ -293,7 +293,9 @@
   // Fairness: the reward is a NEW monster when
   //   - the player got a copy 2 times in a row, or
   //   - the missing monsters are as many as the circles left (so circle 100 always completes).
-  // commonOnly = true after 3 wrong tries: Common monsters only (unless the fairness rule needs a new one).
+  // commonOnly = true when the answer came after a hint: Common monsters only.
+  // The end-of-road rescue (missing >= circlesLeft) still gives any missing monster, so the
+  // notebook always fills by circle 121, even for a player who needs hints often.
   var DUP_STREAK_FOR_NEW = 2;
 
   function pickReward(commonOnly) {
@@ -304,7 +306,7 @@
     if (!missing.length) return pickWeighted(pool);
 
     var circlesLeft = ROAD_CIRCLES - activeIndex; // includes this circle
-    var mustBeNew = missing.length >= circlesLeft || (currentUser.dupStreak || 0) >= DUP_STREAK_FOR_NEW;
+    var mustBeNew = missing.length >= circlesLeft || (!commonOnly && (currentUser.dupStreak || 0) >= DUP_STREAK_FOR_NEW);
 
     if (mustBeNew) {
       var newPool = pool.filter(function (m) { return missing.indexOf(m) !== -1; });
@@ -903,12 +905,12 @@
   var wrongCount = 0;
   var award = null;
 
-  function openQuestion(index) {
+  function openQuestion(index, forcedQuestion) {
     if (index < 0 || index >= ROAD_CIRCLES) return;
     activeIndex = index;
     wrongCount = 0;
     award = null;
-    var q = pickQuestion(index);
+    var q = forcedQuestion || pickQuestion(index);
     activeQuestion = q;
 
     $("question-card").classList.remove("hidden");
@@ -916,6 +918,7 @@
     $("confetti").innerHTML = "";
     $("feedback").textContent = "";
     $("feedback").classList.remove("good");
+    $("new-question").classList.add("hidden");
 
     var stage = $("egg-stage");
     stage.className = "egg-stage";
@@ -956,7 +959,8 @@
       }
       feedback.textContent = "Correct! Crack!";
       feedback.classList.add("good");
-      award = pickReward(false);
+      // First try: normal reward. After a hint: Common monsters only.
+      award = pickReward(wrongCount > 0);
       finishArea(q);
       return;
     }
@@ -967,16 +971,19 @@
     wrongCount++;
 
     if (wrongCount >= MAX_WRONG) {
-      // Three wrong tries: show the answer and give only a common monster.
+      // Two wrong tries: the egg stays closed. No monster is given and the circle stays locked.
+      // The answer and hint show, then the player taps for a new question on the same circle.
       for (var j = 0; j < opts.length; j++) {
         opts[j].disabled = true;
         if (j === q.answer) opts[j].classList.add("correct");
         else opts[j].classList.add("dim");
       }
-      award = pickReward(true);
-      feedback.textContent = "The answer is " + q.options[q.answer] + ". Hint: " + (q.hint || "") + " Here is " + (award.rarity === "common" ? "a common monster" : "a monster") + " for trying!";
+      addReview(q.question);
+      persistUser();
+      feedback.textContent = "The answer is " + q.options[q.answer] + ". Hint: " + (q.hint || "") +
+        " The egg stays closed. Tap below for a new question. No monster is lost.";
       feedback.classList.remove("good");
-      finishArea(q);
+      $("new-question").classList.remove("hidden");
       return;
     }
 
@@ -1048,7 +1055,7 @@
       r.textContent = RARITY_LABEL[shownMonster.rarity] || shownMonster.rarity;
 
       // How you did on this question, and a small summary when a level ends.
-      var lines = [firstTry ? "First try! \u2605" : "You got it with help."];
+      var lines = [firstTry ? "First try! \u2605" : "You got it with help - Common monster only."];
       if (activeIndex === BAND_LAST_INDEX[tier]) {
         var band = currentUser.stats.band[tier];
         lines.push(BAND_LABEL[tier] + " done! First try: " + band.firstTry + " of " + band.asked + ".");
@@ -1423,6 +1430,15 @@
     $("logout-btn").addEventListener("click", showAuth);
     $("close-overlay").addEventListener("click", closeOverlay);
     $("back-to-map").addEventListener("click", backToMap);
+    $("new-question").addEventListener("click", function () {
+      var idx = activeIndex;
+      if (idx < 0) return;
+      var failed = activeQuestion ? activeQuestion.question : null;
+      var next = pickQuestion(idx);
+      var guard = 0;
+      while (failed && next.question === failed && guard < 5) { next = pickQuestion(idx); guard++; }
+      openQuestion(idx, next);
+    });
     $("notebook-btn").addEventListener("click", showNotebook);
     $("notebook-back").addEventListener("click", function () { showMap(); });
     $("trade-btn").addEventListener("click", showTrade);

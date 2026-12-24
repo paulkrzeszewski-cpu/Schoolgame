@@ -17,8 +17,9 @@ How the game works
 4. The map has 100 circles, one for every monster, then 21 gold bonus circles.
    Scroll down the road to see the end. The finish is at circle 121 at the latest.
 5. Click the open circle to see an egg and an algebra question.
-6. Get the question right to crack the egg and collect a monster you do not own yet.
+6. Get the question right to crack the egg and collect a monster.
    The rarity decides which new monster you get (see below).
+   A right answer after a hint gives a Common monster only.
 7. The next circle opens. Collect all 100 monsters to finish. The prize message shows
    in the notebook as soon as you have all 100.
 8. Open Notebook to see all 100 monsters. They fill in as you collect them.
@@ -38,8 +39,8 @@ Monster rarities (chance when the answer is right)
 - Rare: 25%
 - Ultra Rare: 12%
 - Legendary: 3%
-After a right answer the reward is a random monster from all 100, by rarity.
-So you often get a copy of a monster you already own. Give copies to friends
+After a right answer on the first try, the reward is a random monster from all 100,
+by rarity. So you often get a copy of a monster you already own. Give copies to friends
 with Trade. They need them, and you may get one you do not own back.
 Fairness rules (so nobody gets stuck):
 - If you get a copy 2 times in a row, the next reward is a monster you do not own yet.
@@ -48,8 +49,15 @@ Fairness rules (so nobody gets stuck):
 - Because of these rules, at most 21 copies can happen, and the 21 gold bonus circles
   cover them. So circle 121 always completes your notebook, even with no trades.
   With trades you can finish earlier and help friends fill their gaps.
-If you get a question wrong 3 times, the game shows the answer and gives a
-Common monster. The next circle still opens.
+  If you need hints often, you get Common monsters first; the last circles then
+  give the missing monsters, so the notebook still fills by circle 121.
+Right answers and wrong guesses:
+- You get 2 wrong tries on each question.
+- After the first wrong try you get a hint.
+- After the second wrong try the answer and hint show, the egg stays closed, and
+  no monster is given. The circle stays locked. Tap Try a new question to get a
+  fresh question for the same circle. No monster is lost.
+- You cannot collect monsters by guessing. Every monster needs a right answer.
 Questions get harder as you go down the road:
 - Circles 1-43: easy questions
 - Circles 44-85: medium questions
@@ -57,14 +65,16 @@ Questions get harder as you go down the road:
 The questions in each level are shuffled, so the order changes every time you play.
 There are 24 questions in data.js (8 easy, 8 medium, 8 hard). A question repeats
 only after all questions in its level have been used.
-After one wrong try you get a hint. After 3 wrong tries the game shows the answer.
+After one wrong try you get a hint. After 2 wrong tries the answer shows and you get
+a new question for the same circle.
 Add more questions to a level in QUESTIONS in data.js for more variety (one line
 per question; set "difficulty" to "easy", "medium" or "hard", "topic" to a topic
 from TOPIC_LABEL, and "hint" to one short hint sentence).
 
 More for students
 -----------------
-- Hints: after one wrong try, a short hint shows. You still have 3 tries.
+- Hints: after one wrong try, a short hint shows. You get 2 wrong tries on each
+  question. A right answer after a hint gives a Common monster only.
 - Daily streak: play each day to grow the flame number on the map. Miss a day and
   it starts again at 1.
 - Monster of the day: one monster is the target each day. The first copy of that
