@@ -182,16 +182,20 @@
       <div class="trade-wrap">
         <div class="trade-card">
           <h3>1. Give a monster</h3>
-          <p class="muted">Pick a monster you have. Make a code and give the code to a friend. The monster leaves your notebook now.</p>
+          <p class="muted">Pick a monster you have and tap Make trade code. You get a short 6-letter code. It is copied for you: paste it in a text, or tap Share. The monster leaves your notebook now.</p>
           <select id="trade-pick"></select>
           <button id="trade-make" class="btn primary" type="button">Make trade code</button>
           <p id="trade-out" class="trade-msg"></p>
           <input id="trade-code-out" class="trade-code hidden" type="text" readonly>
+          <div class="trade-actions">
+            <button id="trade-copy" class="btn small ghost hidden" type="button">Copy code</button>
+            <button id="trade-share" class="btn small ghost hidden" type="button">Share or text it</button>
+          </div>
         </div>
         <div class="trade-card">
           <h3>2. Redeem a code</h3>
-          <p class="muted">Type the code your friend gives you. The monster goes into your notebook.</p>
-          <input id="trade-code-in" type="text" placeholder="Paste code here">
+          <p class="muted">Type your friend's 6-letter code, or paste the text they sent you. The monster goes into your notebook.</p>
+          <input id="trade-code-in" type="text" placeholder="Type the 6-letter code here">
           <button id="trade-redeem" class="btn primary" type="button">Redeem code</button>
           <p id="trade-in" class="trade-msg"></p>
         </div>

@@ -137,15 +137,22 @@ Files
 Trading monsters
 ----------------
 Each player has their own notebook on their own phone. To trade:
-1. The giver opens Trade and picks a monster. Tap Make trade code.
-   The monster leaves their notebook and a code appears.
-2. The giver sends the code to the friend (read it out, text it, or write it down).
-3. The friend opens Trade, types the code, and taps Redeem code.
-   The monster goes into the friend's notebook.
-A code gives one copy of one monster. It works one time on each account, and
-the friend can redeem it even if they already have that monster.
+1. The giver opens Trade, picks a monster, and taps Make trade code.
+   The monster leaves their notebook and a short 6-letter code appears, like
+   "7KQM2X". The code is copied to the clipboard for them.
+2. The giver taps Share or text it to send the code with Messages or WhatsApp.
+   On a laptop the SMS app opens with the message ready. They can also tap
+   Copy code, or read the 6 letters out loud.
+3. The friend opens Trade, types the 6-letter code (small letters and spaces are
+   fine), and taps Redeem code. The monster goes into the friend's notebook.
+A code gives one copy of one monster. Each code works one time on each account.
+Codes leave out I, L, O and U, so they are hard to mix up.
+The friend can redeem the code even if they already have that monster.
+Older long codes (they start with SG1.) still work when pasted.
 Make a code only when you are ready
 to give the monster away, because it leaves your notebook at that moment.
+The backup code on the backup sheet is longer. Do not type it by hand; use
+Copy backup code or print the sheet.
 
 Notes
 -----

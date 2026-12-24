@@ -1142,9 +1142,52 @@
   }
 
   // ---------- Trade (codes, no server needed) ----------
-  // A code holds one monster id and the giver's name, in base64.
-  // Making a code takes the monster out of the giver's notebook.
-  // Redeeming a code puts the monster into the friend's notebook.
+  // A trade code holds one monster. Making a code takes the monster out of the
+  // giver's notebook. Redeeming a code puts the monster into the friend's notebook.
+
+  // Short trade code: 6 letters and numbers, easy to read aloud and type by hand.
+  // Letters that look alike are left out (I, L, O, U).
+  // The code holds: 7 bits for the monster number (0-99), 13 random bits (so two
+  // trades of the same monster get different codes), and 10 check bits (so a typo
+  // is almost always caught: only 1 typo in 1024 could pass).
+  var TRADE_CHARS = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+  var TRADE_LEN = 6;
+
+  function tradeCheck(payload) {
+    return hashStr("trade|" + payload) & 1023;
+  }
+
+  function encodeTradeShort(monsterIndex) {
+    var nonce = Math.floor(Math.random() * 8192);
+    var payload = nonce * 128 + (monsterIndex & 127); // 20 bits
+    var value = tradeCheck(payload) * 1048576 + payload; // 30 bits
+    var out = "";
+    for (var i = 0; i < TRADE_LEN; i++) {
+      out = TRADE_CHARS.charAt(value % 32) + out;
+      value = Math.floor(value / 32);
+    }
+    return out;
+  }
+
+  // Accepts small letters, spaces and dashes. Returns { m: monsterId, code: "SG-XXXXXX" } or null.
+  function decodeTradeShort(raw) {
+    var clean = String(raw || "").toUpperCase().replace(/[^0-9A-Z]/g, "");
+    if (clean.length !== TRADE_LEN) return null;
+    var value = 0;
+    for (var i = 0; i < TRADE_LEN; i++) {
+      var d = TRADE_CHARS.indexOf(clean.charAt(i));
+      if (d === -1) return null;
+      value = value * 32 + d;
+    }
+    var chk = Math.floor(value / 1048576);
+    var payload = value % 1048576;
+    if (tradeCheck(payload) !== chk) return null;
+    var idx = payload % 128;
+    if (idx >= MONSTERS.length) return null;
+    return { m: MONSTERS[idx].id, code: "SG-" + clean };
+  }
+
+  // Older long codes (SG1....) still redeem, so codes already given out keep working.
   function encodeCode(obj, prefix) {
     prefix = prefix || "SG1.";
     var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(obj))))
@@ -1206,6 +1249,8 @@
     $("trade-out").classList.remove("good");
     $("trade-code-out").value = "";
     $("trade-code-out").classList.add("hidden");
+    $("trade-copy").classList.add("hidden");
+    $("trade-share").classList.add("hidden");
     $("trade-code-in").value = "";
     $("trade-in").textContent = "";
     $("trade-in").classList.remove("good");
@@ -1225,27 +1270,86 @@
     owned.splice(at, 1); // the monster leaves this notebook now
     persistUser();
 
-    var code = encodeCode({ m: id, from: currentUser.name });
+    var code = encodeTradeShort(MONSTERS.indexOf(m));
     fillTradePick();
-    $("trade-code-out").value = code;
-    $("trade-code-out").classList.remove("hidden");
-    out.textContent = "Code made for " + m.name + ". Give it to your friend. It is no longer in your notebook.";
+    var outEl = $("trade-code-out");
+    outEl.value = code;
+    outEl.classList.remove("hidden");
+    $("trade-copy").classList.remove("hidden");
+    $("trade-share").classList.remove("hidden");
+    out.textContent = "Code made for " + m.name + ". It is no longer in your notebook. Tap Copy code or Share, or type the 6 letters.";
     out.classList.add("good");
+    // Copy the code for the player. If the browser blocks the copy, the buttons still work.
+    tryCopy(code, outEl, function (ok) {
+      if (ok) {
+        out.textContent = "Code made for " + m.name + " and copied! Paste it in a text to your friend. It is no longer in your notebook.";
+      } else {
+        out.textContent = "Code made for " + m.name + ". It is no longer in your notebook. Tap Copy code or Share, or type the 6 letters.";
+      }
+      out.classList.add("good");
+    });
+  }
+
+  function tryCopy(text, sourceEl, cb) {
+    var fallback = function () {
+      var ok = false;
+      try {
+        sourceEl.focus();
+        sourceEl.select();
+        ok = document.execCommand("copy");
+      } catch (e) { ok = false; }
+      cb(!!ok);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { cb(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  // Send the code with the phone's share sheet (Messages, WhatsApp and so on).
+  // A laptop has no share sheet, so the SMS app opens with the message ready.
+  function shareTradeCode() {
+    var code = $("trade-code-out").value;
+    var out = $("trade-out");
+    if (!code) return;
+    var text = "Schoolgame trade code: " + code + " . Open Schoolgame, tap Trade, and type the code in step 2.";
+    if (navigator.share) {
+      navigator.share({ text: text }).catch(function () { /* the player closed the share sheet */ });
+      return;
+    }
+    try {
+      window.location.href = "sms:?body=" + encodeURIComponent(text);
+    } catch (e) {
+      out.textContent = "Sharing is not available here. Tap Copy code instead.";
+      out.classList.remove("good");
+    }
   }
 
   function redeemCode() {
     var msg = $("trade-in");
     msg.classList.remove("good");
-    var raw = $("trade-code-in").value.replace(/\s+/g, "");
-    if (!raw) { msg.textContent = "Paste a trade code first."; return; }
+    var typed = $("trade-code-in").value;
+    if (!typed.replace(/\s+/g, "")) { msg.textContent = "Type a trade code first."; return; }
 
-    var data = decodeCode(raw);
-    var m = data && data.m ? findMonster(data.m) : null;
-    if (!m) { msg.textContent = "That is not a valid trade code. Check for missing letters."; return; }
-    if (redeemedList().indexOf(raw) !== -1) { msg.textContent = "You already used this code."; return; }
+    var m = null;
+    var codeKey = "";
+    var short = decodeTradeShort(typed);
+    if (short) {
+      m = findMonster(short.m);
+      codeKey = short.code;
+    } else {
+      // Older long codes (SG1....) still work.
+      var raw = typed.replace(/\s+/g, "");
+      var data = decodeCode(raw);
+      m = data && data.m ? findMonster(data.m) : null;
+      codeKey = raw;
+    }
+    if (!m) { msg.textContent = "That is not a valid trade code. Check the 6 letters and numbers."; return; }
+    if (redeemedList().indexOf(codeKey) !== -1) { msg.textContent = "You already used this code."; return; }
     var owned = collectedList();
     owned.push(m.id); // a second copy is fine; the notebook counts copies
-    redeemedList().push(raw);
+    redeemedList().push(codeKey);
     // A traded monster gets a rainbow Shimmer copy. Shimmer only comes from trades.
     var shimmerNew = false;
     if (shimmerList().indexOf(m.id) === -1) {
@@ -1491,6 +1595,10 @@
     $("trade-back").addEventListener("click", showNotebook);
     $("trade-make").addEventListener("click", makeTradeCode);
     $("trade-redeem").addEventListener("click", redeemCode);
+    $("trade-copy").addEventListener("click", function () {
+      copyText($("trade-code-out").value, $("trade-code-out"), $("trade-out"), "Copied! Paste it in a text to your friend.");
+    });
+    $("trade-share").addEventListener("click", shareTradeCode);
 
     $("more-btn").addEventListener("click", showMore);
     $("more-back").addEventListener("click", showMap);
