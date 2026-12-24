@@ -79,7 +79,34 @@
     if (typeof u.stats.firstTry !== "number") u.stats.firstTry = 0;
     if (!u.stats.band) u.stats.band = {};
     if (!u.stats.topic) u.stats.topic = {};
+    if (typeof u.dayCount !== "number") u.dayCount = 0;
+    if (typeof u.dayDate !== "string") u.dayDate = "";
     return u;
+  }
+
+  // ---------- Daily limit (eggs per day) ----------
+  // The count is kept in this browser for today only. A new day starts at 0.
+  function dailyLimit() {
+    var n = (typeof DAILY_LIMIT === "number") ? DAILY_LIMIT : 0;
+    return n > 0 ? Math.floor(n) : 0;
+  }
+
+  function collectedToday() {
+    return currentUser.dayDate === todayStr() ? (currentUser.dayCount || 0) : 0;
+  }
+
+  function dailyLeft() {
+    var lim = dailyLimit();
+    return lim ? Math.max(0, lim - collectedToday()) : Infinity;
+  }
+
+  function addDailyCount() {
+    var today = todayStr();
+    if (currentUser.dayDate !== today) {
+      currentUser.dayDate = today;
+      currentUser.dayCount = 0;
+    }
+    currentUser.dayCount = (currentUser.dayCount || 0) + 1;
   }
 
   // ---------- Dates, daily streak and monster of the day ----------
@@ -172,7 +199,7 @@
         err.textContent = "That name is already taken. Try another name, or log in.";
         return;
       }
-      users[key] = { name: name, password: pass, teacher: null, progress: 0, collected: [], redeemed: [], dupStreak: 0, shimmer: [], topicOff: [], review: [], stats: { asked: 0, firstTry: 0, band: {}, topic: {} } };
+      users[key] = { name: name, password: pass, teacher: null, progress: 0, collected: [], redeemed: [], dupStreak: 0, shimmer: [], topicOff: [], review: [], dayCount: 0, dayDate: "", stats: { asked: 0, firstTry: 0, band: {}, topic: {} } };
       saveUsers(users);
       currentUser = users[key];
       saveCurrent(key);
@@ -666,6 +693,17 @@
 
     $("finish-banner").classList.toggle("hidden", uniqueOwned < MONSTERS.length);
 
+    var limit = dailyLimit();
+    var leftToday = dailyLeft();
+    var lb = $("limit-banner");
+    if (limit) {
+      lb.classList.remove("hidden");
+      if (leftToday <= 0) lb.textContent = "You collected all " + limit + " monsters for today! Come back tomorrow. Practice still works.";
+      else lb.textContent = "Today: " + collectedToday() + " of " + limit + " collected. " + leftToday + " more for today.";
+    } else {
+      lb.classList.add("hidden");
+    }
+
     var motd = monsterOfDay();
     $("motd-banner").textContent = "Today's target: " + motd.name + " (" + (RARITY_LABEL[motd.rarity] || motd.rarity) + "). " +
       (currentUser.motdDate === todayStr() ? "Bonus copy claimed today!" : "Get it today for 1 extra copy!");
@@ -907,6 +945,11 @@
 
   function openQuestion(index, forcedQuestion) {
     if (index < 0 || index >= ROAD_CIRCLES) return;
+    // Daily limit: no more eggs today. Failed questions never reach this point.
+    if (dailyLeft() <= 0) {
+      drawMap();
+      return;
+    }
     activeIndex = index;
     wrongCount = 0;
     award = null;
@@ -1027,6 +1070,7 @@
     }
     currentUser.dupStreak = isNew ? 0 : (currentUser.dupStreak || 0) + 1;
     currentUser.progress = Math.max(currentUser.progress || 0, activeIndex + 1);
+    addDailyCount();
     persistUser();
 
     $("egg-stage").classList.add("cracked");
@@ -1056,6 +1100,8 @@
 
       // How you did on this question, and a small summary when a level ends.
       var lines = [firstTry ? "First try! \u2605" : "You got it with help - Common monster only."];
+      var lim = dailyLimit();
+      if (lim) lines.push("Today: " + collectedToday() + " of " + lim + "." + (dailyLeft() <= 0 ? " That is all for today - come back tomorrow!" : ""));
       if (activeIndex === BAND_LAST_INDEX[tier]) {
         var band = currentUser.stats.band[tier];
         lines.push(BAND_LABEL[tier] + " done! First try: " + band.firstTry + " of " + band.asked + ".");

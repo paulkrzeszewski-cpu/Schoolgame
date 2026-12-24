@@ -117,6 +117,11 @@ const MONSTERS = [
 // Chance to pick each rarity after a correct answer. Must add up to 100.
 const RARITY_WEIGHTS = { common: 60, rare: 25, ultra: 12, legendary: 3 };
 
+// How many eggs a player can crack (monsters collect) per day. 0 = no daily limit.
+// 5 per day: the 121-circle road takes about 25 play days, about 5 school weeks.
+// A failed question does not count. Practice does not count. Trades do not count.
+const DAILY_LIMIT = 5;
+
 // Questions grouped by difficulty: easy, medium and hard.
 // The game starts with easy questions. As you move down the map the questions get harder:
 // circles 1-43 = easy, circles 44-85 = medium, circles 86-121 = hard.

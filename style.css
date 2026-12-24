@@ -905,3 +905,13 @@ input:focus { border-color: #ffb34d; }
 }
 
 .nb-head .chip { max-width: 210px; }
+
+.limit-banner {
+  padding: 7px 12px;
+  background: #e6f7ea;
+  border-bottom: 3px solid #b8e6c2;
+  font-size: 12px;
+  font-weight: bold;
+  color: #2f6b3d;
+  text-align: center;
+}

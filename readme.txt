@@ -16,6 +16,7 @@ How the game works
 3. A winding road on a colorful map shows locked circles.
 4. The map has 100 circles, one for every monster, then 21 gold bonus circles.
    Scroll down the road to see the end. The finish is at circle 121 at the latest.
+   You can collect 5 monsters per day (see Daily limit below).
 5. Click the open circle to see an egg and an algebra question.
 6. Get the question right to crack the egg and collect a monster.
    The rarity decides which new monster you get (see below).
@@ -51,6 +52,19 @@ Fairness rules (so nobody gets stuck):
   With trades you can finish earlier and help friends fill their gaps.
   If you need hints often, you get Common monsters first; the last circles then
   give the missing monsters, so the notebook still fills by circle 121.
+Daily limit:
+- You can crack 5 eggs (collect 5 monsters) per day.
+- The map shows "Today: X of 5 collected" and how many are left for today.
+- The collected card also shows "Today: X of 5".
+- When you reach 5, the open circle waits until tomorrow. The map says to
+  come back tomorrow. Practice still works, and trades still work.
+- A failed question (2 wrong tries) does not count. Only a cracked egg counts.
+- 5 per day means the 121-circle road takes about 25 play days, about 5 school
+  weeks. Players who trade often finish earlier.
+- The limit is saved in the phone's browser for today. Changing the phone clock
+  or clearing the browser can get around it, like all progress in this game.
+- To change the limit, open data.js and change DAILY_LIMIT (for example 4 or 6).
+  DAILY_LIMIT = 0 turns the limit off.
 Right answers and wrong guesses:
 - You get 2 wrong tries on each question.
 - After the first wrong try you get a hint.
