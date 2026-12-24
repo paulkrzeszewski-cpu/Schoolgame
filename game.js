@@ -143,7 +143,7 @@
 
   // Streak reward: every STREAK_BONUS_DAYS days in a row earns 1 extra copy on the next monster.
   function streakBonusDays() {
-    var n = (typeof STREAK_BONUS_DAYS === "number") ? STREAK_BONUS_DAYS : 5;
+    var n = (typeof STREAK_BONUS_DAYS === "number") ? STREAK_BONUS_DAYS : 7;
     return n > 0 ? Math.floor(n) : 0;
   }
 

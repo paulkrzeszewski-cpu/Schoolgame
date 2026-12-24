@@ -91,11 +91,13 @@ More for students
   question. A right answer after a hint gives a Common monster only.
 - Daily streak: play each day to grow the flame number on the map. Miss a day and
   it starts again at 1.
-- Streak reward: every 5 days in a row, your next monster gives 1 extra copy.
-  When the reward is ready the flame chip shows a gift (fire 5 days gift).
-  The collected card says "5-day streak bonus: +1 extra copy!". A failed
-  question does not use the reward. If you miss a day, the 5-day count starts
-  again. To change it, edit STREAK_BONUS_DAYS in data.js.
+- Streak reward: every 7 days in a row, your next monster gives 1 extra copy.
+  So a player who plays on the weekend too reaches 7 sooner and earns the
+  reward for the extra effort. When the reward is ready the flame chip shows
+  a gift (fire 7 days gift). The collected card says "7-day streak bonus:
+  +1 extra copy!". A failed question does not use the reward. If you miss a
+  day, the streak and the 7-day count start again at 1.
+  To change it, edit STREAK_BONUS_DAYS in data.js (for example 5).
 - Monster of the day: one monster is the target each day. The first copy of that
   monster you collect that day gives 1 extra copy. It is the same monster for all
   players on the same day.
