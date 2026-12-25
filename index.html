@@ -70,8 +70,14 @@
         <span id="chip-user" class="chip"></span>
         <span id="chip-teacher" class="chip"></span>
         <span id="chip-count" class="chip"></span>
+        <span id="chip-streak" class="chip hidden"></span>
+        <button id="notebook-btn" class="btn small ghost" type="button">Notebook</button>
+        <button id="trade-btn" class="btn small ghost" type="button">Trade</button>
+        <button id="more-btn" class="btn small ghost" type="button">More</button>
         <button id="logout-btn" class="btn small ghost" type="button">Log out</button>
       </header>
+      <div id="limit-banner" class="limit-banner hidden"></div>
+      <div id="motd-banner" class="motd-banner"></div>
       <div class="map-wrap">
         <svg id="map" viewBox="0 0 800 1150" preserveAspectRatio="xMidYMin meet" aria-label="Monster map">
           <defs>
@@ -96,7 +102,128 @@
           <path class="road-dash" d="" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-dasharray="4 26" opacity=".85"/>
           <g id="nodes"></g>
         </svg>
-        <div id="finish-banner" class="finish-banner hidden">All monsters collected!</div>
+      </div>
+      <div id="finish-banner" class="finish-banner hidden">All 100 monsters collected!</div>
+    </section>
+
+    <!-- Notebook -->
+    <section id="notebook-screen" class="screen hidden">
+      <header class="nb-head">
+        <button id="notebook-back" class="btn small ghost" type="button">&larr; Back</button>
+        <h2 class="nb-title">Notebook</h2>
+        <span id="nb-count" class="chip"></span>
+      </header>
+      <div class="nb-wrap">
+        <div id="nb-prize" class="nb-prize hidden">You collected all 100 monsters! Show this notebook to your teacher to claim your prize!
+          <div id="prize-code" class="prize-code"></div>
+        </div>
+        <div id="nb-stats" class="nb-stats"></div>
+        <div id="notebook-grid" class="notebook-grid"></div>
+        <div id="nb-review" class="nb-review"></div>
+      </div>
+    </section>
+
+    <!-- More: practice, class summary, topics, backup -->
+    <section id="more-screen" class="screen hidden">
+      <header class="nb-head">
+        <button id="more-back" class="btn small ghost" type="button">&larr; Back</button>
+        <h2 class="nb-title">More</h2>
+      </header>
+      <div class="trade-wrap">
+        <div class="trade-card">
+          <h3>Practice</h3>
+          <p class="muted">Try questions without an egg. Practice gives no monsters and does not change your circles. After 1 wrong try you get a hint, and after 2 wrong tries you see the answer.</p>
+          <button id="practice-btn" class="btn primary" type="button">Start practice</button>
+        </div>
+        <div class="trade-card">
+          <h3>Class summary</h3>
+          <p class="muted">Copy one short line about your progress and send it to your teacher.</p>
+          <input id="summary-line" class="code-line" type="text" readonly>
+          <button id="summary-copy" class="btn primary" type="button">Copy my progress line</button>
+          <p class="trade-msg" id="summary-msg"></p>
+        </div>
+        <div class="trade-card">
+          <h3>Questions for your class</h3>
+          <p class="muted">Tick the topics your class is learning. Map questions and practice use only the topics you tick.</p>
+          <div id="topic-list" class="topic-list"></div>
+          <p class="trade-msg good" id="topic-msg"></p>
+        </div>
+        <div class="trade-card">
+          <h3>Backup sheet</h3>
+          <p class="muted">Print a sheet or save a code, so you do not lose your monsters if the browser is cleared.</p>
+          <button id="backup-btn" class="btn primary" type="button">Open backup sheet</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Practice -->
+    <section id="practice-screen" class="screen hidden">
+      <header class="nb-head">
+        <button id="practice-back" class="btn small ghost" type="button">&larr; Back</button>
+        <h2 class="nb-title">Practice</h2>
+      </header>
+      <div class="trade-wrap">
+        <div class="trade-card practice-card">
+          <p class="q-label">Practice - no monsters here</p>
+          <p id="practice-text" class="question"></p>
+          <div id="practice-options" class="options"></div>
+          <p id="practice-feedback" class="feedback" aria-live="polite"></p>
+          <button id="practice-next" class="btn primary hidden" type="button">Next question</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Backup sheet -->
+    <section id="backup-screen" class="screen hidden">
+      <header class="nb-head">
+        <button id="backup-back" class="btn small ghost" type="button">&larr; Back</button>
+        <h2 class="nb-title">Backup sheet</h2>
+      </header>
+      <div class="trade-wrap">
+        <div class="trade-card">
+          <h3>1. Save or print this sheet</h3>
+          <p class="muted">If this device is wiped or the browser is cleared, this sheet and the backup code bring your collection back. Keep them safe.</p>
+          <button id="backup-print" class="btn primary" type="button">Print this sheet</button>
+          <p class="trade-msg" id="backup-msg"></p>
+          <textarea id="backup-code" class="code-box" rows="3" readonly></textarea>
+          <button id="backup-copy" class="btn small ghost" type="button">Copy backup code</button>
+        </div>
+        <div class="trade-card">
+          <h3>2. Restore from a backup code</h3>
+          <p class="muted">Type or paste your backup code here to put your monsters and circles back.</p>
+          <textarea id="backup-restore" class="code-box" rows="3" placeholder="Paste backup code here"></textarea>
+          <button id="backup-restore-btn" class="btn primary" type="button">Restore my collection</button>
+          <p class="trade-msg" id="backup-restore-msg"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trade -->
+    <section id="trade-screen" class="screen hidden">
+      <header class="nb-head">
+        <button id="trade-back" class="btn small ghost" type="button">&larr; Back</button>
+        <h2 class="nb-title">Trade</h2>
+      </header>
+      <div class="trade-wrap">
+        <div class="trade-card">
+          <h3>1. Give a monster</h3>
+          <p class="muted">Pick a monster you have and tap Make trade code. You get a short 6-letter code. It is copied for you: paste it in a text, or tap Share. The monster leaves your notebook now.</p>
+          <select id="trade-pick"></select>
+          <button id="trade-make" class="btn primary" type="button">Make trade code</button>
+          <p id="trade-out" class="trade-msg"></p>
+          <input id="trade-code-out" class="trade-code hidden" type="text" readonly>
+          <div class="trade-actions">
+            <button id="trade-copy" class="btn small ghost hidden" type="button">Copy code</button>
+            <button id="trade-share" class="btn small ghost hidden" type="button">Share or text it</button>
+          </div>
+        </div>
+        <div class="trade-card">
+          <h3>2. Redeem a code</h3>
+          <p class="muted">Type your friend's 6-letter code, or paste the text they sent you. The monster goes into your notebook.</p>
+          <input id="trade-code-in" type="text" placeholder="Type the 6-letter code here">
+          <button id="trade-redeem" class="btn primary" type="button">Redeem code</button>
+          <p id="trade-in" class="trade-msg"></p>
+        </div>
       </div>
     </section>
 
@@ -111,17 +238,34 @@
         <p id="question-text" class="question"></p>
         <div id="options" class="options"></div>
         <p id="feedback" class="feedback" aria-live="polite"></p>
+        <button id="new-question" class="btn primary hidden" type="button">Try a new question</button>
       </div>
 
       <div id="collected-card" class="card collected-card hidden">
         <p class="collected-word">Collected!</p>
         <div id="monster-show" class="monster-show"></div>
         <p id="monster-name" class="monster-name"></p>
+        <p id="monster-rarity" class="rarity"></p>
+        <p id="result-line" class="result-line"></p>
         <button id="back-to-map" class="btn primary" type="button">Back to map</button>
       </div>
     </div>
 
+    <!-- Monster detail (tap a monster in the notebook) -->
+    <div id="detail-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Monster">
+      <div class="card detail-card">
+        <button id="detail-close" class="close" type="button" aria-label="Close">&times;</button>
+        <div id="detail-monster" class="monster-show"></div>
+        <p id="detail-name" class="monster-name"></p>
+        <p id="detail-rarity" class="rarity"></p>
+        <p id="detail-copies" class="detail-copies"></p>
+        <p id="detail-fact" class="detail-fact"></p>
+      </div>
+    </div>
+
   </div>
+
+  <div id="print-area"></div>
 
   <script src="data.js"></script>
   <script src="game.js"></script>

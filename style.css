@@ -52,9 +52,8 @@ body {
 
 .logo span, .brand span { color: #3fa9f5; }
 
-/* ---------- Auth screen ---------- */
-#login-screen,
-#signup-screen {
+/* ---------- Auth screens ---------- */
+#login-screen, #signup-screen {
   align-items: center;
   justify-content: center;
   padding: 24px;
@@ -234,7 +233,7 @@ input:focus { border-color: #ffb34d; }
 }
 
 /* ---------- Map screen ---------- */
-#map-screen { background: #8fd8ff; }
+#map-screen { position: relative; background: #8fd8ff; }
 
 .topbar {
   display: flex;
@@ -270,13 +269,15 @@ input:focus { border-color: #ffb34d; }
   position: relative;
   flex: 1;
   min-height: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 #map {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
 }
 
 .node { pointer-events: none; }
@@ -298,8 +299,9 @@ input:focus { border-color: #ffb34d; }
 .finish-banner {
   position: absolute;
   left: 50%;
-  top: 14px;
+  top: 64px;
   transform: translateX(-50%);
+  z-index: 8;
   padding: 8px 18px;
   border: 3px solid #ffb34d;
   border-radius: 999px;
@@ -518,4 +520,430 @@ input:focus { border-color: #ffb34d; }
     opacity: 0;
     transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(0.8);
   }
+}
+
+/* ---------- Rarity badges ---------- */
+.rarity {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #fff;
+  background: #6b7a8c;
+}
+.rarity.common { background: #6b7a8c; }
+.rarity.rare { background: #3fa9f5; }
+.rarity.ultra { background: #b56bff; }
+.rarity.legendary { background: #ff9a1f; box-shadow: 0 0 0 3px #ffe2a8; }
+
+/* ---------- Notebook ---------- */
+#notebook-screen { background: var(--cream); }
+
+.nb-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--cream);
+  border-bottom: 3px solid var(--line);
+}
+
+.nb-title {
+  margin: 0 auto 0 0;
+  font-size: 20px;
+  color: var(--orange);
+}
+
+.nb-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+.notebook-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(94px, 1fr));
+  gap: 10px;
+}
+
+.nb-card {
+  position: relative;
+  padding: 6px 4px 8px;
+  border: 3px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 3px 0 #e8dcc0;
+}
+
+.nb-card.locked {
+  border-color: #d7e0ea;
+  background: #eef3f8;
+  box-shadow: 0 3px 0 #dbe4ee;
+}
+
+.nb-card svg {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+}
+
+.nb-sil {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #d7e0ea;
+  font-size: 28px;
+  font-weight: bold;
+  color: #9aa8b8;
+}
+
+.nb-name {
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #5a4a32;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nb-card.locked .nb-name { color: #9aa8b8; }
+
+.nb-tag {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #fff;
+  background: #6b7a8c;
+}
+.nb-tag.common { background: #6b7a8c; }
+.nb-tag.rare { background: #3fa9f5; }
+.nb-tag.ultra { background: #b56bff; }
+.nb-tag.legendary { background: #ff9a1f; }
+
+/* ---------- Prize banner ---------- */
+.nb-prize {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border: 3px solid #ffb34d;
+  border-radius: 18px;
+  background: #fff7e3;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--orange);
+}
+
+/* ---------- Trade screen ---------- */
+#trade-screen { background: var(--cream); }
+
+.trade-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trade-card {
+  padding: 14px;
+  border: 3px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 4px 0 #e8dcc0;
+}
+
+.trade-card h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  color: var(--orange);
+}
+
+.trade-card .muted {
+  margin: 0 0 10px;
+  font-size: 12px;
+}
+
+.trade-card select {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 11px 12px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #fffdf6;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.trade-card input.trade-code {
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #fffdf6;
+  font: inherit;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 6px;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+#trade-code-in {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 11px 12px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #fffdf6;
+  font: inherit;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.trade-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.trade-msg {
+  min-height: 18px;
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: bold;
+  color: #e0433c;
+  word-break: break-word;
+}
+
+.trade-msg.good { color: #2f9e44; }
+
+.nb-copies {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 11px;
+  font-weight: bold;
+  box-shadow: 0 2px 0 #d9641c;
+}
+
+.nb-stars {
+  margin-top: 1px;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 1px;
+  color: #ff9a1f;
+}
+
+.nb-card.shiny {
+  border-color: #ffb34d;
+  background: #fff7e3;
+  box-shadow: 0 0 0 3px #ffe2a8, 0 3px 0 #e8cc90;
+}
+
+.nb-card.locked svg {
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.06));
+}
+
+/* ---------- Daily streak and monster of the day ---------- */
+.motd-banner {
+  padding: 6px 12px;
+  background: #fff3d6;
+  border-bottom: 3px solid var(--line);
+  font-size: 12px;
+  font-weight: bold;
+  color: #7a5a1f;
+  text-align: center;
+}
+
+/* ---------- More / practice / backup screens ---------- */
+.code-line,
+.code-box {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #fffdf6;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.code-box { resize: vertical; }
+
+.topic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.topic-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #5a4a32;
+  cursor: pointer;
+}
+
+.topic-row input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--orange);
+}
+
+.practice-card .question { margin-top: 8px; }
+.practice-card .options { margin-bottom: 8px; }
+.practice-card .btn { margin-top: 8px; }
+
+/* ---------- Notebook stats, review, shimmer, detail ---------- */
+.nb-stats {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border: 3px solid #cfe3ff;
+  border-radius: 18px;
+  background: #f2f8ff;
+  font-size: 12px;
+  font-weight: bold;
+  color: #3d5a80;
+}
+
+.nb-stats p { margin: 3px 0; }
+
+.nb-review {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 3px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  font-size: 12px;
+  color: #5a4a32;
+}
+
+.nb-review h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: var(--orange);
+}
+
+.nb-review .muted { margin: 0; }
+
+.review-item {
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #fff8ea;
+}
+
+.review-q { margin: 0 0 2px; font-size: 13px; font-weight: bold; color: var(--ink); }
+.review-a { margin: 0 0 2px; color: #2f9e44; font-weight: bold; }
+.review-h { margin: 0; color: #7a6a52; }
+
+.prize-code {
+  margin-top: 6px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #7a5a1f;
+}
+
+.nb-card:not(.locked) { cursor: pointer; }
+
+.nb-card.shimmer {
+  background: linear-gradient(135deg, #fff 0%, #ffe9f6 25%, #e9f6ff 50%, #eaffef 75%, #fff8e0 100%);
+  border-color: #b56bff;
+}
+
+.nb-shimmer {
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  font-size: 13px;
+  color: #b56bff;
+}
+
+.result-line {
+  min-height: 18px;
+  margin: 8px 0 10px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #2f9e44;
+}
+
+.detail-card { padding-top: 22px; }
+
+.detail-copies {
+  margin: 6px 0 4px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #7a6a52;
+}
+
+.detail-fact {
+  margin: 8px 0 6px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #fff8ea;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--ink);
+}
+
+/* ---------- Print: only the backup sheet ---------- */
+#print-area { display: none; }
+
+@media print {
+  html, body { height: auto; display: block; background: #fff; }
+  #app { display: none; }
+  #print-area {
+    display: block;
+    padding: 18px;
+    font-family: Arial, sans-serif;
+    color: #000;
+  }
+  #print-area h2 { margin: 0 0 10px; }
+  #print-area p { margin: 4px 0; font-size: 13px; }
+  #print-area .print-head { margin-top: 10px; font-weight: bold; }
+  #print-area .print-list { word-break: break-word; }
+}
+
+.nb-head .chip { max-width: 210px; }
+
+.limit-banner {
+  padding: 7px 12px;
+  background: #e6f7ea;
+  border-bottom: 3px solid #b8e6c2;
+  font-size: 12px;
+  font-weight: bold;
+  color: #2f6b3d;
+  text-align: center;
 }
