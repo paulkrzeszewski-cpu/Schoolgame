@@ -120,7 +120,8 @@ const RARITY_WEIGHTS = { common: 60, rare: 25, ultra: 12, legendary: 3 };
 // How many eggs a player can crack (monsters collect) per day. 0 = no daily limit.
 // 5 per day: the 121-circle road takes about 25 play days, about 5 school weeks.
 // A failed question does not count. Practice does not count. Trades do not count.
-const DAILY_LIMIT = 5;
+// Set to 0 for testing (no daily limit). Change back to 5 for class play.
+const DAILY_LIMIT = 0;
 
 // Streak reward: every N days in a row, the next monster you collect gives 1 extra copy.
 // 7 days: a full week in a row (school days plus the weekend) earns a bonus copy.

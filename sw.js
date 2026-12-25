@@ -3,7 +3,7 @@
 // When the player is online, page and code files come fresh from the network.
 // Sound files and icons come from the saved copy first (they do not change often).
 
-var CACHE = "schoolgame-v1";
+var CACHE = "schoolgame-v2";
 
 var ASSETS = [
   "./",
