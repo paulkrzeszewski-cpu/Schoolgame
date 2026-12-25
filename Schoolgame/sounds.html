@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schoolgame sounds</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: "Comic Sans MS", "Chalkboard SE", "Segoe UI", sans-serif;
+      background: #fff7e6;
+      color: #5a4a32;
+    }
+    main { max-width: 560px; margin: 0 auto; }
+    h1 { text-align: center; color: #ff7a2f; margin: 0 0 4px; }
+    p.lead { text-align: center; margin: 0 0 20px; color: #7a6a52; font-size: 14px; }
+    h2 { font-size: 18px; margin: 22px 0 10px; }
+    .card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fff;
+      border: 3px solid #ffe2ae;
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 0 #f0d6a4;
+    }
+    .card .name { font-weight: bold; font-size: 15px; }
+    .card .use { font-size: 12px; color: #8a785c; margin-top: 2px; }
+    audio { width: 180px; height: 36px; }
+    a.back {
+      display: block;
+      text-align: center;
+      margin-top: 22px;
+      color: #ff7a2f;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Schoolgame sounds</h1>
+    <p class="lead">Press play on each sound, then tell me which ones you approve.</p>
+
+    <h2>Game sounds</h2>
+    <div class="card">
+      <div><div class="name">Tap</div><div class="use">Buttons and map circles</div></div>
+      <audio controls preload="metadata" src="sounds/tap.mp3"></audio>
+    </div>
+    <div class="card">
+      <div><div class="name">Confetti pop</div><div class="use">When the confetti bursts</div></div>
+      <audio controls preload="metadata" src="sounds/confetti-pop.mp3"></audio>
+    </div>
+    <div class="card">
+      <div><div class="name">Egg shaking</div><div class="use">While the egg wobbles</div></div>
+      <audio controls preload="metadata" src="sounds/egg-shake.mp3"></audio>
+    </div>
+    <div class="card">
+      <div><div class="name">Egg cracking</div><div class="use">When the shell opens</div></div>
+      <audio controls preload="metadata" src="sounds/egg-crack.mp3"></audio>
+    </div>
+
+    <h2>Celebration sounds</h2>
+    <div class="card">
+      <div><div class="name">Kazoo fanfare</div><div class="use">After the pop (your pick)</div></div>
+      <audio controls preload="metadata" src="sounds/celebrate-kazoo.mp3"></audio>
+    </div>
+    <div class="card">
+      <div><div class="name">Xylophone fanfare</div><div class="use">Celebration option</div></div>
+      <audio controls preload="metadata" src="sounds/celebrate-xylophone.mp3"></audio>
+    </div>
+    <div class="card">
+      <div><div class="name">Sparkle bells</div><div class="use">Celebration option</div></div>
+      <audio controls preload="metadata" src="sounds/celebrate-bells.mp3"></audio>
+    </div>
+    <div class="card">
+      <div><div class="name">Slide whistle and party horn</div><div class="use">Celebration option</div></div>
+      <audio controls preload="metadata" src="sounds/celebrate-party-horn.mp3"></audio>
+    </div>
+
+    <a class="back" href="index.html">Back to the game</a>
+  </main>
+</body>
+</html>

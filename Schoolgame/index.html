@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schoolgame</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- Log in -->
+    <section id="login-screen" class="screen">
+      <div class="auth-card">
+        <h1 class="logo">School<span>game</span></h1>
+        <p class="tagline">Solve algebra. Crack eggs. Collect monsters!</p>
+        <h2 class="auth-title">Log in</h2>
+        <form id="login-form" autocomplete="off">
+          <label>Name
+            <input id="login-name" type="text" maxlength="20" placeholder="Your name">
+          </label>
+          <label>Password
+            <input id="login-pass" type="password" maxlength="30" placeholder="Your password">
+          </label>
+          <p id="login-error" class="error" role="alert"></p>
+          <button class="btn primary" type="submit">Log in</button>
+        </form>
+        <p class="switch-line">New player?
+          <button id="go-signup" class="link-btn" type="button">Create an account</button>
+        </p>
+      </div>
+    </section>
+
+    <!-- Sign up -->
+    <section id="signup-screen" class="screen hidden">
+      <div class="auth-card">
+        <h1 class="logo">School<span>game</span></h1>
+        <p class="tagline">Solve algebra. Crack eggs. Collect monsters!</p>
+        <h2 class="auth-title">Create your account</h2>
+        <form id="signup-form" autocomplete="off">
+          <label>Name
+            <input id="signup-name" type="text" maxlength="20" placeholder="Your name">
+          </label>
+          <label>Password
+            <input id="signup-pass" type="password" maxlength="30" placeholder="At least 4 letters or numbers">
+          </label>
+          <label>Type your password again
+            <input id="signup-pass2" type="password" maxlength="30" placeholder="Same password again">
+          </label>
+          <p id="signup-error" class="error" role="alert"></p>
+          <button class="btn primary" type="submit">Create account</button>
+        </form>
+        <p class="switch-line">Already have an account?
+          <button id="go-login" class="link-btn" type="button">Log in</button>
+        </p>
+      </div>
+    </section>
+
+    <!-- Pick your teacher -->
+    <section id="teacher-screen" class="screen hidden">
+      <h2>Pick your teacher</h2>
+      <p class="muted">Who is teaching your class?</p>
+      <div id="teacher-list" class="teacher-list"></div>
+    </section>
+
+    <!-- Map -->
+    <section id="map-screen" class="screen hidden">
+      <header class="topbar">
+        <div class="brand">School<span>game</span></div>
+        <span id="chip-user" class="chip"></span>
+        <span id="chip-teacher" class="chip"></span>
+        <span id="chip-count" class="chip"></span>
+        <button id="logout-btn" class="btn small ghost" type="button">Log out</button>
+      </header>
+      <div class="map-wrap">
+        <svg id="map" viewBox="0 0 800 1150" preserveAspectRatio="xMidYMin meet" aria-label="Monster map">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8fd8ff"/>
+              <stop offset="100%" stop-color="#d9f6ff"/>
+            </linearGradient>
+            <linearGradient id="rainbow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff5d73"/>
+              <stop offset="20%" stop-color="#ffb703"/>
+              <stop offset="40%" stop-color="#6fdc5c"/>
+              <stop offset="60%" stop-color="#3fa9f5"/>
+              <stop offset="80%" stop-color="#b56bff"/>
+              <stop offset="100%" stop-color="#ff8ad0"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="800" height="1150" fill="url(#sky)"/>
+          <g id="scenery"></g>
+          <path d="M0 0" fill="none"/>
+          <path class="road-outline" d="" fill="none" stroke="#ffffff" stroke-width="74" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="road-color" d="" fill="none" stroke="url(#rainbow)" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="road-dash" d="" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-dasharray="4 26" opacity=".85"/>
+          <g id="nodes"></g>
+        </svg>
+        <div id="finish-banner" class="finish-banner hidden">All monsters collected!</div>
+      </div>
+    </section>
+
+    <!-- Question overlay -->
+    <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Question">
+      <div id="confetti" class="confetti"></div>
+
+      <div id="question-card" class="card question-card">
+        <button id="close-overlay" class="close" type="button" aria-label="Back to map">&times;</button>
+        <div id="egg-stage" class="egg-stage"></div>
+        <p class="q-label">Solve it to crack the egg!</p>
+        <p id="question-text" class="question"></p>
+        <div id="options" class="options"></div>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+      </div>
+
+      <div id="collected-card" class="card collected-card hidden">
+        <p class="collected-word">Collected!</p>
+        <div id="monster-show" class="monster-show"></div>
+        <p id="monster-name" class="monster-name"></p>
+        <button id="back-to-map" class="btn primary" type="button">Back to map</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
