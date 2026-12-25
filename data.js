@@ -139,6 +139,8 @@ const TOPIC_LABEL = {
   "both-sides": "x on both sides",
   "substitution": "Substitution (y = ...)",
   "fractions": "Fractions",
+  "like-terms": "Like terms",
+  "inequalities": "Inequalities",
 };
 
 const QUESTIONS = [
@@ -171,4 +173,51 @@ const QUESTIONS = [
   { difficulty: "hard", topic: "substitution", question: "2y + 3 = 15 and y = x - 2. What is x?", options: ["x = 4", "x = 6", "x = 8", "x = 10"], answer: 2, hint: "Find y first, then put y into y = x - 2." },
   { difficulty: "hard", topic: "brackets", question: "7 - 2(x - 1) = 3. What is x?", options: ["x = 2", "x = 3", "x = 5", "x = 7"], answer: 1, hint: "Multiply out the bracket: 7 - 2x + 2 = 3." },
   { difficulty: "hard", topic: "both-sides", question: "6(x - 1) = 4(x + 2). What is x?", options: ["x = 3", "x = 5", "x = 7", "x = 14"], answer: 2, hint: "Multiply out both brackets: 6x - 6 = 4x + 8." },
+
+  // More easy
+  { difficulty: "easy", topic: "one-step", question: "x + 12 = 20. What is x?", options: ["x = 8", "x = 32", "x = 12", "x = 2"], answer: 0, hint: "Take 12 away from both sides." },
+  { difficulty: "easy", topic: "one-step", question: "4x = 28. What is x?", options: ["x = 4", "x = 7", "x = 24", "x = 32"], answer: 1, hint: "Divide both sides by 4." },
+  { difficulty: "easy", topic: "one-step", question: "x / 5 = 6. What is x?", options: ["x = 1", "x = 11", "x = 30", "x = 25"], answer: 2, hint: "Multiply both sides by 5." },
+  { difficulty: "easy", topic: "one-step", question: "x - 7 = 5. What is x?", options: ["x = 2", "x = 12", "x = 35", "x = 13"], answer: 1, hint: "Add 7 to both sides." },
+  { difficulty: "easy", topic: "one-step", question: "15 - x = 9. What is x?", options: ["x = 6", "x = 24", "x = 9", "x = 4"], answer: 0, hint: "Think: what number plus 9 makes 15?" },
+  { difficulty: "easy", topic: "like-terms", question: "Simplify: 3x + 5x", options: ["8x", "15x", "8 + x", "2x"], answer: 0, hint: "Add the numbers in front of x: 3 + 5." },
+  { difficulty: "easy", topic: "like-terms", question: "Simplify: 7a - 2a", options: ["5a", "9a", "5", "a5"], answer: 0, hint: "Take 2 away from 7." },
+  { difficulty: "easy", topic: "like-terms", question: "Simplify: 2x + 3 + 4x", options: ["6x + 3", "9x", "6x + 7", "5x + 3"], answer: 0, hint: "Add the x terms: 2x + 4x. Keep the + 3." },
+  { difficulty: "easy", topic: "brackets", question: "Which choice is the same as 2(x + 5)?", options: ["2x + 5", "2x + 10", "x + 10", "2x + 7"], answer: 1, hint: "Multiply the 2 by the x and by the 5." },
+  { difficulty: "easy", topic: "brackets", question: "Which choice is the same as 4(x - 1)?", options: ["4x - 1", "4x - 4", "4x + 4", "x - 4"], answer: 1, hint: "Multiply the 4 by the x and by the -1." },
+  { difficulty: "easy", topic: "substitution", question: "y = 2x + 1. If x = 4, what is y?", options: ["y = 7", "y = 9", "y = 8", "y = 10"], answer: 1, hint: "Put 4 in place of x: 2 x 4 + 1." },
+  { difficulty: "easy", topic: "substitution", question: "y = 10 - x. If x = 3, what is y?", options: ["y = 7", "y = 13", "y = 30", "y = 3"], answer: 0, hint: "Put 3 in place of x: 10 - 3." },
+  { difficulty: "easy", topic: "inequalities", question: "Which numbers make x + 2 > 5 true?", options: ["x = 4", "x = 3", "x = 2", "x = 1"], answer: 0, hint: "Take 2 away from both sides: x > 3. Pick the number bigger than 3." },
+  { difficulty: "easy", topic: "inequalities", question: "Which numbers make x - 1 < 4 true?", options: ["x = 3", "x = 5", "x = 6", "x = 7"], answer: 0, hint: "Add 1 to both sides: x < 5. Pick the number smaller than 5." },
+
+  // More medium
+  { difficulty: "medium", topic: "brackets", question: "Simplify: 3(x + 2) + x", options: ["4x + 6", "3x + 6", "4x + 2", "3x + 8"], answer: 0, hint: "Multiply out: 3x + 6. Then add x." },
+  { difficulty: "medium", topic: "brackets", question: "Which choice is the same as 5(x - 2)?", options: ["5x - 2", "5x - 10", "5x + 10", "x - 10"], answer: 1, hint: "Multiply the 5 by the x and by the -2." },
+  { difficulty: "medium", topic: "brackets", question: "2(x + 3) = 14. What is x?", options: ["x = 4", "x = 7", "x = 5", "x = 8"], answer: 0, hint: "Divide both sides by 2 first." },
+  { difficulty: "medium", topic: "both-sides", question: "5x + 2 = 3x + 10. What is x?", options: ["x = 2", "x = 4", "x = 6", "x = 12"], answer: 1, hint: "Take 3x from both sides, then take 2 away." },
+  { difficulty: "medium", topic: "both-sides", question: "4x - 3 = x + 12. What is x?", options: ["x = 3", "x = 5", "x = 15", "x = 9"], answer: 1, hint: "Take x from both sides, then add 3." },
+  { difficulty: "medium", topic: "one-step", question: "x / 2 - 3 = 5. What is x?", options: ["x = 4", "x = 8", "x = 16", "x = 13"], answer: 2, hint: "Add 3 to both sides first." },
+  { difficulty: "medium", topic: "one-step", question: "3x + 4 = 19. What is x?", options: ["x = 5", "x = 7", "x = 15", "x = 3"], answer: 0, hint: "Take 4 away from both sides first." },
+  { difficulty: "medium", topic: "fractions", question: "x / 2 + x / 4 = 6. What is x?", options: ["x = 4", "x = 8", "x = 12", "x = 24"], answer: 1, hint: "Write x / 2 as 2x / 4. Then add: 3x / 4 = 6." },
+  { difficulty: "medium", topic: "fractions", question: "x / 3 = x / 6 + 2. What is x?", options: ["x = 6", "x = 12", "x = 18", "x = 4"], answer: 1, hint: "Write x / 3 as 2x / 6, then take x / 6 from both sides." },
+  { difficulty: "medium", topic: "substitution", question: "y = 4x. If x = 3, what is y?", options: ["y = 7", "y = 12", "y = 34", "y = 43"], answer: 1, hint: "Put 3 in place of x: 4 x 3." },
+  { difficulty: "medium", topic: "like-terms", question: "Simplify: 5x - 2 + 3x + 7", options: ["8x + 5", "8x + 9", "2x + 5", "8x - 5"], answer: 0, hint: "Collect the x terms, then the numbers." },
+  { difficulty: "medium", topic: "like-terms", question: "Simplify: 6a + 4b - 2a - b", options: ["4a + 3b", "4a + 5b", "8a + 3b", "4a + 3"], answer: 0, hint: "Collect the a terms, then the b terms." },
+  { difficulty: "medium", topic: "inequalities", question: "Which numbers make 2x > 8 true?", options: ["x = 2", "x = 4", "x = 5", "x = 1"], answer: 2, hint: "Divide both sides by 2: x > 4. Pick the number bigger than 4." },
+  { difficulty: "medium", topic: "inequalities", question: "Which numbers make x + 3 \u2265 6 true?", options: ["x = 3", "x = 2", "x = 1", "x = 0"], answer: 0, hint: "Take 3 away from both sides: x \u2265 3. The number 3 itself counts." },
+
+  // More hard
+  { difficulty: "hard", topic: "brackets", question: "Simplify: 3(x + 4) - 2(x + 1)", options: ["x + 10", "x + 14", "5x + 10", "x + 2"], answer: 0, hint: "Multiply out both brackets: 3x + 12 - 2x - 2." },
+  { difficulty: "hard", topic: "brackets", question: "2(x - 3) = 3(x - 5). What is x?", options: ["x = 6", "x = 9", "x = 21", "x = 3"], answer: 1, hint: "Multiply out: 2x - 6 = 3x - 15." },
+  { difficulty: "hard", topic: "both-sides", question: "4(x + 1) = 2x + 14. What is x?", options: ["x = 3", "x = 5", "x = 9", "x = 7"], answer: 1, hint: "Multiply out the bracket first: 4x + 4 = 2x + 14." },
+  { difficulty: "hard", topic: "both-sides", question: "7x - 4 = 3x + 16. What is x?", options: ["x = 3", "x = 4", "x = 5", "x = 6"], answer: 2, hint: "Take 3x from both sides, then add 4." },
+  { difficulty: "hard", topic: "fractions", question: "x / 2 + 3 = x - 2. What is x?", options: ["x = 5", "x = 10", "x = 6", "x = 2"], answer: 1, hint: "Take x / 2 from both sides, then add 2: 5 = x / 2." },
+  { difficulty: "hard", topic: "fractions", question: "2x / 3 = x / 2 + 1. What is x?", options: ["x = 2", "x = 3", "x = 6", "x = 12"], answer: 2, hint: "Use 6 on the bottom: 4x / 6 = 3x / 6 + 1." },
+  { difficulty: "hard", topic: "fractions", question: "x / 4 + x / 3 = 7. What is x?", options: ["x = 7", "x = 12", "x = 14", "x = 21"], answer: 1, hint: "Use 12 on the bottom: 3x / 12 + 4x / 12 = 7." },
+  { difficulty: "hard", topic: "substitution", question: "y = 2x + 3 and y = 11. What is x?", options: ["x = 4", "x = 7", "x = 5", "x = 8"], answer: 0, hint: "Put 11 in place of y: 11 = 2x + 3." },
+  { difficulty: "hard", topic: "substitution", question: "y = x / 2 + 1. If y = 6, what is x?", options: ["x = 10", "x = 12", "x = 6", "x = 5"], answer: 0, hint: "Put 6 in place of y: 6 = x / 2 + 1." },
+  { difficulty: "hard", topic: "like-terms", question: "Simplify: 3(2x + 1) - (x - 4)", options: ["5x + 7", "5x - 1", "7x + 7", "5x + 1"], answer: 0, hint: "Multiply out: 6x + 3 - x + 4." },
+  { difficulty: "hard", topic: "like-terms", question: "Simplify: 4x - 3 + 2(x - 5)", options: ["6x - 13", "6x - 8", "4x - 13", "6x + 13"], answer: 0, hint: "Multiply out: 4x - 3 + 2x - 10." },
+  { difficulty: "hard", topic: "inequalities", question: "Which numbers make 3x - 1 < 8 true?", options: ["x = 2", "x = 3", "x = 4", "x = 5"], answer: 0, hint: "Add 1 to both sides, then divide by 3: x < 3." },
+  { difficulty: "hard", topic: "inequalities", question: "Which numbers make 2x + 5 \u2265 11 true?", options: ["x = 3", "x = 2", "x = 1", "x = 0"], answer: 0, hint: "Take 5 away from both sides, then divide by 2." },
 ];

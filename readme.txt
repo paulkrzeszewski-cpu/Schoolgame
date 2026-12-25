@@ -77,8 +77,9 @@ Questions get harder as you go down the road:
 - Circles 44-85: medium questions
 - Circles 86-121: hard questions
 The questions in each level are shuffled, so the order changes every time you play.
-There are 24 questions in data.js (8 easy, 8 medium, 8 hard). A question repeats
-only after all questions in its level have been used.
+There are 65 questions in data.js (22 easy, 22 medium, 21 hard) in 7 topics:
+one-step equations, brackets, x on both sides, substitution, fractions, like terms
+and inequalities. A question repeats only after all questions in its level have been used.
 After one wrong try you get a hint. After 2 wrong tries the answer shows and you get
 a new question for the same circle.
 Add more questions to a level in QUESTIONS in data.js for more variety (one line
@@ -131,7 +132,27 @@ More for teachers
 How to open the game
 --------------------
 Double-click index.html. It opens in your web browser.
-No install and no internet connection are needed.
+No install is needed to play.
+
+Install the game (opens like an app, works offline)
+---------------------------------------------------
+- On the web page (for example the GitHub Pages link), open More > Install the game
+  and tap Install Schoolgame. The game then opens from a home screen icon, with no
+  browser bars, and works with no internet.
+- On a computer with Chrome or Edge, the install button is in the address bar.
+- On an iPhone or iPad, tap Share, then Add to Home Screen.
+- The first load needs the internet. After that, the game keeps its own copy of the
+  files and uses them when the internet is down.
+- Sound files and icons load from the saved copy first. Pages and code load from the
+  internet when online, so updates arrive without doing anything.
+
+Sound
+-----
+- The game has these sounds: tap on the open circle, egg shake on a right answer,
+egg crack when the shell opens, pop with the confetti, and a kazoo after the pop.
+- Tap Sound: on / Sound: off on the map to turn all sounds off or on.
+  The choice is saved in this browser.
+- The sound files are in the sounds folder. Open sounds.html to hear each one.
 
 Files
 -----
@@ -139,6 +160,9 @@ Files
 - style.css   Colors, layout and the egg / confetti animations.
 - data.js     The teachers, 100 monsters with rarities, and the questions.
 - game.js     The game logic: accounts, map, egg and progress.
+- sounds/     The sound files (MP3).
+- sounds.html A test page with a play button for each sound.
+- manifest.webmanifest, sw.js, icons/  Files for install and offline play.
 - readme.txt  This file.
 
 Trading monsters

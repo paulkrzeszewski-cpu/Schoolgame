@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Schoolgame</title>
+  <meta name="theme-color" content="#ff8a3d">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Schoolgame">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -74,6 +80,7 @@
         <button id="notebook-btn" class="btn small ghost" type="button">Notebook</button>
         <button id="trade-btn" class="btn small ghost" type="button">Trade</button>
         <button id="more-btn" class="btn small ghost" type="button">More</button>
+        <button id="sound-btn" class="btn small ghost" type="button" aria-pressed="true">Sound: on</button>
         <button id="logout-btn" class="btn small ghost" type="button">Log out</button>
       </header>
       <div id="limit-banner" class="limit-banner hidden"></div>
@@ -152,6 +159,12 @@
           <h3>Backup sheet</h3>
           <p class="muted">Print a sheet or save a code, so you do not lose your monsters if the browser is cleared.</p>
           <button id="backup-btn" class="btn primary" type="button">Open backup sheet</button>
+        </div>
+        <div class="trade-card">
+          <h3>Install the game</h3>
+          <p class="muted" id="install-help">Install the game to your home screen. It then opens like an app and works with no internet.</p>
+          <button id="install-btn" class="btn primary hidden" type="button">Install Schoolgame</button>
+          <p class="trade-msg" id="install-msg"></p>
         </div>
       </div>
     </section>

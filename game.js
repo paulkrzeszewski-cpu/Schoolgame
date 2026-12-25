@@ -26,6 +26,30 @@
     celebrate: "sounds/celebrate-kazoo.mp3"
   };
   var soundCache = {};
+  var SOUND_KEY = "schoolgame-sound";
+  var soundOn = true;
+
+  function loadSoundSetting() {
+    try { soundOn = localStorage.getItem(SOUND_KEY) !== "off"; } catch (e) { soundOn = true; }
+    renderSoundBtn();
+  }
+
+  function saveSoundSetting() {
+    try { localStorage.setItem(SOUND_KEY, soundOn ? "on" : "off"); } catch (e) { /* ignore */ }
+  }
+
+  function renderSoundBtn() {
+    var b = $("sound-btn");
+    if (!b) return;
+    b.textContent = soundOn ? "Sound: on" : "Sound: off";
+    b.setAttribute("aria-pressed", soundOn ? "true" : "false");
+  }
+
+  function toggleSound() {
+    soundOn = !soundOn;
+    saveSoundSetting();
+    renderSoundBtn();
+  }
 
   function preloadSounds() {
     if (typeof Audio === "undefined") return;
@@ -43,7 +67,7 @@
 
   function playSound(name) {
     var a = soundCache[name];
-    if (!a) return;
+    if (!a || !soundOn) return;
     try {
       a.currentTime = 0;
       var p = a.play();
@@ -1666,11 +1690,59 @@
     fillPrintArea();
   }
 
+  // ---------- Install and offline play ----------
+  var installEvent = null;
+
+  function setupInstall() {
+    window.addEventListener("beforeinstallprompt", function (ev) {
+      ev.preventDefault();
+      installEvent = ev;
+      var b = $("install-btn");
+      if (b) b.classList.remove("hidden");
+    });
+    window.addEventListener("appinstalled", function () {
+      installEvent = null;
+      var b = $("install-btn");
+      if (b) b.classList.add("hidden");
+      var msg = $("install-msg");
+      if (msg) { msg.textContent = "Installed! Look for the Schoolgame icon on your home screen."; msg.className = "trade-msg good"; }
+    });
+    var isApple = /iPad|iPhone|iPod/.test(navigator.userAgent || "");
+    var msg = $("install-msg");
+    if (msg && isApple) {
+      msg.textContent = "On iPhone or iPad: tap Share, then Add to Home Screen.";
+    }
+  }
+
+  function installApp() {
+    if (!installEvent) return;
+    installEvent.prompt();
+    installEvent.userChoice.then(function (choice) {
+      if (choice && choice.outcome === "accepted") {
+        var msg = $("install-msg");
+        if (msg) { msg.textContent = "Installing..."; msg.className = "trade-msg good"; }
+      }
+      installEvent = null;
+      var b = $("install-btn");
+      if (b) b.classList.add("hidden");
+    });
+  }
+
+  function registerWorker() {
+    if (!("serviceWorker" in navigator)) return;
+    var ok = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+    if (!ok) return;
+    navigator.serviceWorker.register("sw.js").catch(function () { /* offline play is not available */ });
+  }
+
   // ---------- Start ----------
   function init() {
     setupRoad();
     drawScenery();
     preloadSounds();
+    loadSoundSetting();
+    setupInstall();
+    registerWorker();
 
     $("login-form").addEventListener("submit", handleLogin);
     $("signup-form").addEventListener("submit", handleSignup);
@@ -1707,6 +1779,8 @@
 
     $("more-btn").addEventListener("click", showMore);
     $("more-back").addEventListener("click", showMap);
+    $("sound-btn").addEventListener("click", toggleSound);
+    $("install-btn").addEventListener("click", installApp);
     $("practice-btn").addEventListener("click", showPractice);
     $("practice-back").addEventListener("click", showMore);
     $("practice-next").addEventListener("click", nextPractice);
