@@ -1737,6 +1737,7 @@
 
   // ---------- Start ----------
   function init() {
+    applyCustomQuestions(); // teacher questions saved in this browser (none = use data.js only)
     setupRoad();
     drawScenery();
     preloadSounds();

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schoolgame - Question editor</title>
+  <meta name="theme-color" content="#ff8a3d">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="editor-app">
+    <header class="nb-head">
+      <a class="btn small ghost" href="index.html">&larr; Back to game</a>
+      <h2 class="nb-title">Question editor</h2>
+    </header>
+
+    <div class="trade-wrap">
+      <div class="trade-card">
+        <h3>How this works</h3>
+        <p class="muted">Add new questions or change the built-in ones. Changes save in this browser. The game uses them when you open it in the same browser. Use the copy code at the bottom to keep a backup or move your questions to another device. With no changes, the game uses its own 65 questions.</p>
+        <p id="editor-msg" class="trade-msg" role="status"></p>
+      </div>
+
+      <div class="trade-card" id="form-card">
+        <h3 id="form-title">Add a question</h3>
+        <form id="q-form" autocomplete="off">
+          <label>Question
+            <input id="f-question" type="text" maxlength="160" placeholder="e.g. 2x + 3 = 11. What is x?">
+          </label>
+          <div class="ed-opts">
+            <label>Option 1
+              <input id="f-opt1" type="text" maxlength="60" placeholder="e.g. x = 4">
+            </label>
+            <label>Option 2
+              <input id="f-opt2" type="text" maxlength="60" placeholder="e.g. x = 7">
+            </label>
+            <label>Option 3
+              <input id="f-opt3" type="text" maxlength="60" placeholder="e.g. x = 5">
+            </label>
+            <label>Option 4
+              <input id="f-opt4" type="text" maxlength="60" placeholder="e.g. x = 8">
+            </label>
+          </div>
+          <label>Right answer
+            <select id="f-answer">
+              <option value="0">Option 1</option>
+              <option value="1">Option 2</option>
+              <option value="2">Option 3</option>
+              <option value="3">Option 4</option>
+            </select>
+          </label>
+          <label>Hint (shows after one wrong try)
+            <input id="f-hint" type="text" maxlength="160" placeholder="e.g. Take 3 away from both sides first.">
+          </label>
+          <div class="ed-row">
+            <label>Level
+              <select id="f-difficulty">
+                <option value="easy">Easy (circles 1-43)</option>
+                <option value="medium">Medium (circles 44-85)</option>
+                <option value="hard">Hard (circles 86-121)</option>
+              </select>
+            </label>
+            <label>Topic
+              <select id="f-topic"></select>
+            </label>
+          </div>
+          <p id="form-error" class="error" role="alert"></p>
+          <button id="f-save" class="btn primary" type="submit">Add question</button>
+          <button id="f-cancel" class="btn small ghost hidden" type="button">Cancel edit</button>
+        </form>
+      </div>
+
+      <div class="trade-card">
+        <h3>Questions (<span id="q-count">0</span>)</h3>
+        <p class="muted" id="q-stats">Tap Edit to change a question. Tap Delete to remove it from the game.</p>
+        <label>Show
+          <select id="f-filter">
+            <option value="all">All levels</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+            <option value="custom">My changes only</option>
+          </select>
+        </label>
+        <div id="q-list"></div>
+      </div>
+
+      <div class="trade-card">
+        <h3>Save a copy</h3>
+        <p class="muted">Copy this code and keep it safe. To move your questions to another device, paste the code there and tap Load code.</p>
+        <textarea id="pack-code" class="code-box" rows="3" readonly placeholder="No changes yet."></textarea>
+        <div class="ed-btn-row">
+          <button id="pack-copy" class="btn small ghost" type="button">Copy code</button>
+        </div>
+        <textarea id="pack-in" class="code-box" rows="3" placeholder="Paste a saved code here"></textarea>
+        <div class="ed-btn-row">
+          <button id="pack-load" class="btn small ghost" type="button">Load code</button>
+          <button id="pack-reset" class="btn small ghost danger" type="button">Remove all my changes</button>
+        </div>
+        <p id="pack-msg" class="trade-msg" role="status"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="custom-questions.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

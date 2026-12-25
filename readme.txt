@@ -129,6 +129,23 @@ More for teachers
   monsters and the backup code. If a device is wiped or the browser is cleared,
   log in and paste the code into step 2 to put the monsters and circles back.
 
+Question editor (for the teacher)
+---------------------------------
+- Open More > For the teacher > Open the question editor, or open editor.html.
+- Add a question: type the question, the 4 options, pick the right answer, type a
+  hint, then pick a level (easy, medium or hard) and a topic. Tap Add question.
+- Change a question: tap Edit on a question, change it, then tap Save changes.
+- Remove a question: tap Delete on a question.
+- The game uses your changes when you open it in the same browser. With no
+  changes, the game uses its own 65 questions from data.js.
+- Save a copy: tap Copy code in the editor. Keep the code safe. To move your
+  questions to another device, open the editor there, paste the code, and tap
+  Load code.
+- Remove all my changes: takes all your changes away, so the game uses its own
+  questions again.
+- Changes stay in one browser. To give the same questions to your whole class,
+  copy the code and add it to data.js (or send the code to the site owner).
+
 How to open the game
 --------------------
 Double-click index.html. It opens in your web browser.
@@ -160,6 +177,8 @@ Files
 - style.css   Colors, layout and the egg / confetti animations.
 - data.js     The teachers, 100 monsters with rarities, and the questions.
 - game.js     The game logic: accounts, map, egg and progress.
+- editor.html, editor.js, custom-questions.js  The teacher question editor and
+  the code that loads the saved questions into the game.
 - sounds/     The sound files (MP3).
 - sounds.html A test page with a play button for each sound.
 - manifest.webmanifest, sw.js, icons/  Files for install and offline play.

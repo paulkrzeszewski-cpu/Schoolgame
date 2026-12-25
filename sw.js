@@ -3,14 +3,17 @@
 // When the player is online, page and code files come fresh from the network.
 // Sound files and icons come from the saved copy first (they do not change often).
 
-var CACHE = "schoolgame-v2";
+var CACHE = "schoolgame-v3";
 
 var ASSETS = [
   "./",
   "index.html",
   "style.css",
   "data.js",
+  "custom-questions.js",
   "game.js",
+  "editor.html",
+  "editor.js",
   "sounds.html",
   "manifest.webmanifest",
   "icons/icon-192.png",
@@ -55,8 +58,17 @@ self.addEventListener("fetch", function (ev) {
   // Pages: try the network first (so updates arrive), then the saved copy.
   if (req.mode === "navigate") {
     ev.respondWith(
-      fetch(req).then(function (res) { return saveCopy("index.html", res); })
-        .catch(function () { return caches.match("index.html"); })
+      fetch(req).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match(req, { ignoreSearch: true }).then(function (hit) {
+          return hit || caches.match("index.html");
+        });
+      })
     );
     return;
   }
