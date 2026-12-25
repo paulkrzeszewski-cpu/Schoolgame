@@ -65,14 +65,34 @@
     });
   }
 
-  function playSound(name) {
+  // Play a sound. When onDone is given, call it after the sound ends.
+  function playSound(name, onDone) {
     var a = soundCache[name];
-    if (!a || !soundOn) return;
+    if (!a || !soundOn) {
+      if (onDone) onDone();
+      return;
+    }
+    var done = false;
+    var timer = null;
+    var finish = function () {
+      if (done) return;
+      done = true;
+      if (timer) clearTimeout(timer);
+      a.removeEventListener("ended", finish);
+      if (onDone) onDone();
+    };
     try {
       a.currentTime = 0;
+      if (onDone) {
+        a.addEventListener("ended", finish);
+        // Fallback: "ended" may not fire when the sound is blocked or slow to load.
+        timer = setTimeout(finish, (isFinite(a.duration) && a.duration > 0) ? a.duration * 1000 + 300 : 1000);
+      }
       var p = a.play();
-      if (p && p.catch) p.catch(function () {});
-    } catch (e) { /* sound is blocked or missing */ }
+      if (p && p.catch) p.catch(function () { finish(); });
+    } catch (e) {
+      finish(); /* sound is blocked or missing */
+    }
   }
 
   // ---------- JSON "database" (localStorage) ----------
@@ -1045,14 +1065,25 @@
   var wrongCount = 0;
   var award = null;
 
+  var openingQuestion = false;
+
+  // Wait for the tap sound to end, then show the question screen.
   function openQuestion(index, forcedQuestion) {
     if (index < 0 || index >= ROAD_CIRCLES) return;
+    if (openingQuestion) return;
     // Daily limit: no more eggs today. Failed questions never reach this point.
     if (dailyLeft() <= 0) {
       drawMap();
       return;
     }
-    playSound("tap");
+    openingQuestion = true;
+    playSound("tap", function () {
+      openingQuestion = false;
+      showQuestion(index, forcedQuestion);
+    });
+  }
+
+  function showQuestion(index, forcedQuestion) {
     activeIndex = index;
     wrongCount = 0;
     award = null;
